@@ -88,9 +88,8 @@ $(ARTIFACT): $(OBJECTS) entry.cpp module.js
 		-I $(FLATTENED_LIB_DIR)/include/postgres \
 		-s ALLOW_MEMORY_GROWTH=1 \
 		-s ASSERTIONS=0 \
-		-s EXPORTED_RUNTIME_METHODS="['ALLOC_STACK','allocate']" \
-		-s EXPORTED_FUNCTIONS="['_free']" \
-		-s DEFAULT_LIBRARY_FUNCS_TO_INCLUDE=allocate \
+		-s EXPORTED_RUNTIME_METHODS="['intArrayFromString']" \
+		-s EXPORTED_FUNCTIONS="['_malloc','_free']" \
 		-s ENVIRONMENT=web \
 		-s SINGLE_FILE=1 \
 		-s MODULARIZE=1 \
