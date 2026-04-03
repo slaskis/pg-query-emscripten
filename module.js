@@ -1,6 +1,13 @@
 var Module = {
+  _allocString: function _allocString(text) {
+    var bytes = intArrayFromString(text);
+    var pointer = Module._malloc(bytes.length);
+    HEAP8.set(bytes, pointer);
+    return pointer;
+  },
+
   normalize: function normalize(text) {
-    var pointer = allocate(intArrayFromString(text), Module['ALLOC_STACK']);
+    var pointer = Module._allocString(text);
     var parsed = Module.raw_normalize(pointer);
     Module._free(pointer);
     
@@ -12,7 +19,7 @@ var Module = {
   },
 
   format: function format(text) {
-    var pointer = allocate(intArrayFromString(text), Module['ALLOC_STACK']);
+    var pointer = Module._allocString(text);
     var parsed = Module.raw_format(pointer);
     Module._free(pointer);
 
@@ -24,7 +31,7 @@ var Module = {
   },
 
   parse: function parse(text) {
-    var pointer = allocate(intArrayFromString(text), Module['ALLOC_STACK']);
+    var pointer = Module._allocString(text);
     var parsed = Module.raw_parse(pointer);
     Module._free(pointer);
     
@@ -38,7 +45,7 @@ var Module = {
   },
 
   parsePlpgsql: function parse_plpgsql(text) {
-    var pointer = allocate(intArrayFromString(text), Module["ALLOC_STACK"]);
+    var pointer = Module._allocString(text);
     var parsed = Module.raw_parse_plpgsql(pointer);
     Module._free(pointer);
 
@@ -54,7 +61,7 @@ var Module = {
   },
 
   fingerprint: function fingerprint(text) {
-    var pointer = allocate(intArrayFromString(text), Module['ALLOC_STACK']);
+    var pointer = Module._allocString(text);
     var parsed = Module.raw_fingerprint(pointer);
     Module._free(pointer);
     
@@ -68,7 +75,7 @@ var Module = {
   },
 
   scan: function scan(text) {
-    var pointer = allocate(intArrayFromString(text), Module['ALLOC_STACK']);
+    var pointer = Module._allocString(text);
     var parsed = Module.raw_scan(pointer);
     Module._free(pointer);
     

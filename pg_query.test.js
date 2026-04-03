@@ -163,6 +163,17 @@ test("fingerprint", () => {
 	});
 });
 
+test("parse large input without crashing", () => {
+	// Generate a large SQL query that would cause "memory access out of bounds"
+	// when using ALLOC_STACK, but works fine with heap allocation (_malloc)
+	const columns = Array.from({ length: 10000 }, (_, i) => `col${i}`).join(", ");
+	const query = `SELECT ${columns} FROM large_table WHERE id = 1`;
+	const result = pgQuery.parse(query);
+	expect(result.error).toBeNull();
+	expect(result.parse_tree.stmts).toHaveLength(1);
+	expect(result.parse_tree.stmts[0].stmt.SelectStmt.targetList).toHaveLength(10000);
+});
+
 test("scan", () => {
 	const { tokens, version, ...remaining } = pgQuery.scan("select 1");
 
